@@ -1,0 +1,14 @@
+services:
+  ftpserver:
+    build: ./docker/ftpserver
+    hostname: ftpserver
+    environment:
+      - FTP_USERS=${FTP_USERS}
+    volumes:
+      - ./ftpserver/vsftpd.conf:/etc/vsftpd.conf
+      - ./home:/home
+  cliente:
+    build: ./docker/cliente
+    hostname: cliente
+    volumes:
+      - ./datos:/datos
