@@ -3,6 +3,7 @@ set -e
 
 # FTP_USERS: lista de usuarios separados por espazos ou comas, formato usuario:contrasinal
 # Exemplo: FTP_USERS="ana:ana eva:eva"
+
 for entry in ${FTP_USERS//,/ }; do
     user="${entry%%:*}"
     pass="${entry#*:}"

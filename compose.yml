@@ -2,13 +2,22 @@ services:
   ftpserver:
     build: ./docker/ftpserver
     hostname: ftpserver
-    environment:
-      - FTP_USERS=${FTP_USERS}
+    networks:
+      - rede_ftp
     volumes:
       - ./ftpserver/vsftpd.conf:/etc/vsftpd.conf
+      - ./datos/banner.txt:/etc/banner.txt
       - ./home:/home
+      - ./datos/lista.txt:/etc/vsftpd/chroot.list
   cliente:
     build: ./docker/cliente
     hostname: cliente
-    volumes:
-      - ./datos:/datos
+    networks:
+      - rede_ftp
+
+networks:
+  rede_ftp:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.16.0/24
